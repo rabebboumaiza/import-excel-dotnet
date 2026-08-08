@@ -1,0 +1,7 @@
+{
+   "databaseName": "mdt_test",
+    "serverName": "localhost",
+    "pathXml": "C:\\Users\\pc\\source\\repos\\mdt_admission_git\\PluginERP\\IMPORT_EXCEL",
+    "mySqlUsername": "root",
+    "mySqlPassword": "1261986"
+}

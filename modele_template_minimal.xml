@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modele>
+  <!-- Numéro de ligne de départ dans le fichier Excel (1 = première ligne, généralement 2 pour ignorer l'en-tête) -->
+  <line>2</line>
+  <!-- Définition des colonnes à importer
+    Attributs:
+    - nom: nom de la colonne dans la base de données (snake_case)
+    - type: string, number, date, double, bool, decimal
+    - nullable: "not null" ou "null"
+    - maxlength: longueur max (optionnel, pour string)
+    - colonneExcel: nom exact de la colonne dans Excel (respecte la casse)
+  -->
+  <colonnes>
+    <colonne nom="colonne_1" type="string" nullable="not null" colonneExcel="Colonne Excel 1" />
+    <colonne nom="colonne_2" type="number" nullable="null" colonneExcel="Colonne Excel 2" />
+  </colonnes>
+  <!-- Script SQL de vérification: doit retourner true/false pour valider l'import -->
+  <scriptaverifier>
+    SELECT true AS verification;
+  </scriptaverifier>
+  <!-- Script SQL à exécuter après l'import (UPDATE, ALTER TABLE, etc.)
+    Utilisez &gt; pour > et &lt; pour < dans les comparaisons SQL
+  -->
+  <scriptaexecuter></scriptaexecuter>
+</modele>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Template général pour la configuration d'import Excel
+  
+  Instructions:
+  1. Remplacez <line> par le numéro de ligne de départ dans votre fichier Excel (généralement 2 pour ignorer l'en-tête)
+  2. Ajoutez/modifiez les colonnes selon votre structure de données
+  3. Configurez le script de vérification pour valider les données importées
+  4. Configurez le script à exécuter pour les traitements post-import
+-->
+<modele>
+  <!-- Numéro de ligne de départ dans le fichier Excel (1 = première ligne) -->
+  <line>2</line>
+  <!-- 
+    Définition des colonnes à importer
+    
+    Attributs disponibles:
+    - nom: nom de la colonne dans la base de données (snake_case recommandé)
+    - type: type de données (string, number, date, double, bool, decimal)
+    - nullable: "not null" ou "null" selon si la colonne est obligatoire
+    - maxlength: longueur maximale (optionnel, pour les types string)
+    - colonneExcel: nom exact de la colonne dans le fichier Excel (respecte la casse)
+    - checkDuplication: "true" ou "false" pour indiquer si cette colonne doit être utilisée pour la détection des doublons (par défaut: "false" - si absent, pas de vérification)
+  -->
+  <colonnes>
+    <!-- Exemple de colonne obligatoire (string) -->
+    <colonne
+      nom="nom_colonne_1"
+      type="string"
+      nullable="not null"
+      colonneExcel="Nom Colonne Excel"
+    />
+    <!-- Exemple de colonne optionnelle (string avec longueur max) -->
+    <colonne
+      nom="nom_colonne_2"
+      type="string"
+      nullable="null"
+      maxlength="50"
+      colonneExcel="Autre Colonne"
+    />
+    <!-- Exemple de colonne numérique -->
+    <colonne nom="quantite" type="number" nullable="not null" colonneExcel="Quantité" />
+    <!-- Exemple de colonne décimale -->
+    <colonne nom="prix" type="decimal" nullable="null" colonneExcel="Prix" />
+    <!-- Exemple de colonne double -->
+    <colonne nom="taux" type="double" nullable="null" colonneExcel="Taux" />
+    <!-- Exemple de colonne date -->
+    <colonne nom="date_creation" type="date" nullable="not null" colonneExcel="Date de création" />
+    <!-- Exemple de colonne booléenne -->
+    <colonne nom="actif" type="bool" nullable="not null" colonneExcel="Actif" />
+    <!-- Exemple de colonne sur plusieurs lignes (formatage) -->
+    <colonne nom="description" type="string" nullable="null" colonneExcel="Description" />
+    <!-- Exemple de colonne exclue de la détection des doublons -->
+    <colonne
+      nom="id_interne"
+      type="number"
+      nullable="null"
+      colonneExcel="ID Interne"
+      checkDuplication="false"
+    />
+  </colonnes>
+  <!--
+    Script de vérification
+    Ce script SQL doit retourner une valeur booléenne (true/false) ou un résultat vérifiable
+    pour valider que l'import s'est bien déroulé.
+    Exemple: vérifier le nombre de lignes importées, la présence de données, etc.
+  -->
+  <scriptaverifier>
+    -- Exemple: Vérifier que le nombre de lignes importées correspond aux attentes
+    -- SELECT CASE WHEN COUNT(*) &gt;= 1 THEN true ELSE false END AS verification FROM nom_table;
+    
+    -- Exemple: Vérifier qu'il n'y a pas de doublons
+    -- SELECT CASE WHEN COUNT(*) = COUNT(DISTINCT id_unique) THEN true ELSE false END AS verification FROM nom_table;
+    
+    SELECT true AS verification;
+  </scriptaverifier>
+  <!--
+    Script à exécuter après l'import
+    Ce script SQL sera exécuté après l'import des données.
+    Vous pouvez y mettre des UPDATE, ALTER TABLE, INSERT, etc.
+    Utilisez &gt; pour > et &lt; pour < dans les comparaisons SQL
+  -->
+  <scriptaexecuter>
+    -- Exemple: Mise à jour de données calculées
+    -- UPDATE nom_table SET colonne_calculee = colonne1 + colonne2;
+    
+    -- Exemple: Ajout d'une colonne calculée
+    -- ALTER TABLE nom_table ADD COLUMN colonne_calculee INT NULL;
+    -- UPDATE nom_table SET colonne_calculee = TIMESTAMPDIFF(YEAR, date_naissance, CURDATE());
+    
+    -- Exemple: Mise à jour conditionnelle
+    -- UPDATE nom_table SET statut = 'actif' WHERE condition_colonne &gt; 0;
+    
+    -- Script vide par défaut (ajoutez vos requêtes ici)
+  </scriptaexecuter>
+</modele>

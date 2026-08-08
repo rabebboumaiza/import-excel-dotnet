@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<modele>
+  <line>2</line>
+  <colonnes>
+    <colonne
+      nom="Nom"
+      type="string"
+      nullable="not null"
+      colonneExcel="Nom"
+      checkDuplication="true"
+    />
+    <colonne
+      nom="reference"
+      type="string"
+      nullable="null"
+      colonneExcel="reference"
+      checkDuplication="true"
+    />
+    <colonne nom="Site_web" type="string" nullable="null" colonneExcel="Site_web" />
+    <colonne nom="Tel" type="string" nullable="null" colonneExcel="Tel" />
+    <colonne nom="fax" type="string" nullable="null" colonneExcel="fax" />
+    <colonne nom="email" type="string" nullable="null" colonneExcel="email" />
+    <colonne nom="Numero" type="string" nullable="null" colonneExcel="Numero" />
+    <colonne nom="Rue" type="string" nullable="null" colonneExcel="Rue" />
+    <colonne nom="Ville" type="string" nullable="null" colonneExcel="Ville" />
+    <colonne nom="Etat" type="string" nullable="null" colonneExcel="Etat" />
+    <colonne nom="Pays" type="string" nullable="null" colonneExcel="Pays" />
+    <colonne nom="Code_Postal" type="string" nullable="null" colonneExcel="Code_Postal" />
+    <colonne nom="Code_TVA" type="string" nullable="null" colonneExcel="Code_TVA" />
+    <colonne
+      nom="Methode_de_Paiement"
+      type="string"
+      nullable="null"
+      colonneExcel="Methode_de_Paiement"
+    />
+    <colonne
+      nom="Condition_de_Paiement"
+      type="string"
+      nullable="null"
+      colonneExcel="Condition_de_Paiement"
+    />
+    <colonne nom="Exonoration_DC" type="string" nullable="null" colonneExcel="Exonoration_DC" />
+    <colonne
+      nom="Exonoration_Fodec"
+      type="string"
+      nullable="null"
+      colonneExcel="Exonoration_Fodec"
+    />
+    <colonne nom="Exonoration_TVA" type="string" nullable="null" colonneExcel="Exonoration_TVA" />
+    <colonne nom="Devise" type="string" nullable="null" colonneExcel="Devise" />
+    <colonne nom="Remise" type="string" nullable="null" colonneExcel="Remise" />
+    <colonne nom="Activite" type="string" nullable="null" colonneExcel="Activite" />
+    <colonne
+      nom="Categorie_Fournisseur"
+      type="string"
+      nullable="null"
+      colonneExcel="Categorie_Fournisseur"
+    />
+    <colonne nom="Agent_Achat" type="string" nullable="null" colonneExcel="Agent_Achat" />
+    <colonne
+      nom="Retenue_à_la_Source"
+      type="string"
+      nullable="null"
+      colonneExcel="Retenue_à_la_Source"
+    />
+  </colonnes>
+  <scriptaverifier>
+    <requete nom="verification_condition_paiement">
+      SELECT DISTINCT c.Condition_de_Paiement
+      FROM {temp_table} c
+      LEFT JOIN commercial_payment_condition p ON p.name = c.Condition_de_Paiement
+      WHERE p.id IS NULL AND c.Condition_de_Paiement IS NOT NULL
+    </requete
+    >
+    <requete nom="verification_methode_paiement">
+      SELECT DISTINCT c.Methode_de_Paiement
+      FROM {temp_table} c
+      LEFT JOIN commercial_payment_method m ON m.name = c.Methode_de_Paiement
+      WHERE m.id IS NULL AND c.Methode_de_Paiement IS NOT NULL
+    </requete
+    >
+    <requete nom="verification_agent_achat">
+      SELECT DISTINCT c.Agent_Achat
+      FROM {temp_table} c
+      LEFT JOIN atooerp_person p ON CONCAT(p.first_name, ' ', p.last_name) = c.Agent_Achat
+      WHERE p.id IS NULL AND c.Agent_Achat IS NOT NULL
+    </requete
+    >
+    <requete nom="verification_devise">
+      SELECT DISTINCT c.Devise
+      FROM {temp_table} c
+      LEFT JOIN atooerp_currency cur ON cur.name = c.Devise
+      WHERE cur.id IS NULL AND c.Devise IS NOT NULL
+    </requete
+    >
+    <requete nom="verification_retenue_source">
+      SELECT DISTINCT c.Retenue_à_la_Source
+      FROM {temp_table} c
+      LEFT JOIN commercial_withholding_tax t ON t.value = c.Retenue_à_la_Source
+      WHERE t.id IS NULL AND c.Retenue_à_la_Source IS NOT NULL
+    </requete
+    >
+    <requete nom="verification_categorie_fournisseur">
+      SELECT DISTINCT c.Categorie_Fournisseur
+      FROM {temp_table} c
+      LEFT JOIN commercial_partner_category cat ON cat.name = c.Categorie_Fournisseur
+      WHERE cat.id IS NULL AND c.Categorie_Fournisseur IS NOT NULL
+    </requete
+    >
+    <requete nom="verification_longueur_colonnes">
+      SELECT *
+      FROM {temp_table}
+      WHERE LENGTH(Site_web) &gt; 45
+         OR LENGTH(Tel) &gt; 45
+         OR LENGTH(fax) &gt; 45
+         OR LENGTH(email) &gt; 45
+         OR LENGTH(Numero) &gt; 45
+         OR LENGTH(Rue) &gt; 45
+         OR LENGTH(Ville) &gt; 45
+         OR LENGTH(Etat) &gt; 45
+         OR LENGTH(Pays) &gt; 45
+         OR LENGTH(Code_Postal) &gt; 45
+         OR LENGTH(Activite) &gt; 45
+    </requete
+    >
+    <requete nom="verification_doublons_nom">
+      SELECT Nom, COUNT(*) AS nb
+      FROM {temp_table}
+      WHERE Nom IS NOT NULL
+      GROUP BY Nom
+      HAVING COUNT(*) &gt; 1
+    </requete
+    >
+    <requete nom="verification_doublons_reference">
+      SELECT reference, COUNT(*) AS nb
+      FROM {temp_table}
+      WHERE reference IS NOT NULL
+      GROUP BY reference
+      HAVING COUNT(*) &gt; 1
+    </requete
+    >
+  </scriptaverifier>
+  <scriptaexecuter>
+       INSERT INTO commercial_partner(name, reference, create_date, chec_socity, website, phone, mobile, fax, email, customer, supplier, payment_method_supplier, payment_condition_supplier, payment_condition_customer, socity, number, street, city, state, country, postal_code, currency, vat_code, payment_method_customer, rest_amount, actif, customer_discount, supplier_discount, vat_exemption, custumer_withholding_tax, supplier_withholding_tax, activity, category, sale_agent, purchase_agent, exoneration_purchase_tax1, exoneration_purchase_tax2, exoneration_purchase_tax3, exoneration_purchase_tax4, exoneration_purchase_tax5, exoneration_sale_tax1, exoneration_sale_tax2, exoneration_sale_tax3, exoneration_sale_tax4, exoneration_sale_tax5, piece_note) 
+SELECT {temp_table}.Nom,{temp_table}.reference, NOW() AS create_date, 1 AS chec_socity,{temp_table}.Site_web , {temp_table}.Tel, {temp_table}.Tel, {temp_table}.fax, {temp_table}.email, 0 AS customer, 1 AS supplier, COALESCE({temp_table}.Methode_de_Paiement, 1) AS payment_method_supplier, COALESCE({temp_table}.Condition_de_Paiement, 1) AS payment_condition_supplier, 0 AS payment_condition_customer, 1 AS socity, {temp_table}.Numero, {temp_table}.Rue, {temp_table}.Ville, {temp_table}.Etat, {temp_table}.Pays, {temp_table}.Code_Postal, COALESCE(atooerp_currency.id, 1) AS currency, {temp_table}.Code_TVA, 0 AS payment_method_customer, 0 AS rest_amount, 1 AS actif, 0 AS customer_discount, {temp_table}.Remise AS supplier_discount, 0 AS vat_exemption, 0 AS custumer_withholding_tax, 0 AS supplier_withholding_tax, COALESCE({temp_table}.Activite, NULL) AS activity, COALESCE(commercial_partner_category.id, 0) AS category, NULL AS sale_agent, atooerp_person.id AS purchase_agent, {temp_table}.Exonoration_DC AS exoneration_purchase_tax1, {temp_table}.Exonoration_Fodec AS exoneration_purchase_tax2, {temp_table}.Exonoration_TVA AS exoneration_purchase_tax3, 0 AS exoneration_purchase_tax4, 0 AS exoneration_purchase_tax5, 0 AS exoneration_sale_tax1, 0 AS exoneration_sale_tax2, 0 AS exoneration_sale_tax3, 0 AS exoneration_sale_tax4, 0 AS exoneration_sale_tax5, NULL AS piece_note FROM {temp_table} LEFT JOIN commercial_payment_condition ON commercial_payment_condition.name = {temp_table}.Condition_de_Paiement LEFT JOIN commercial_payment_method ON commercial_payment_method.name = {temp_table}.Methode_de_Paiement  LEFT JOIN atooerp_currency ON atooerp_currency.name = {temp_table}.Devise LEFT JOIN commercial_partner_category ON commercial_partner_category.name = {temp_table}.Categorie_Fournisseur;
+    </scriptaexecuter>
+</modele>

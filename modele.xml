@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modele>
+  <line>2</line>
+  <colonnes>
+    <colonne nom="nom" type="string" nullable="not null" maxlength="10"/>
+    <colonne nom="prenom" type="string" nullable="not null" />
+    <colonne nom="adresse" type="string" nullable="not null" />
+    <colonne nom="age" type="number" nullable="not null" />
+    <colonne nom="date_naissance" type="date" nullable="not null" />
+    <colonne nom="poste" type="string" nullable="null" />
+    <colonne nom="salaire" type="double" nullable="null" />
+    <colonne nom="date_embauche" type="date" nullable="null" />
+    <colonne nom="actif" type="bool" nullable="not null" />
+    <colonne nom="telephone" type="string" nullable="null" />
+    <colonne nom="email" type="string" nullable="null" />
+    <colonne nom="site_web" type="string" nullable="null" />
+    <colonne nom="montant_credit" type="decimal" nullable="null" />
+    <colonne nom="taux_interet" type="double" nullable="null" />
+    <colonne nom="date_echeance" type="date" nullable="null" />
+    <colonne nom="code_postal" type="string" nullable="null" />
+    <colonne nom="ville" type="string" nullable="null" />
+    <colonne nom="pays" type="string" nullable="null" />
+    <colonne nom="derniere_modification" type="date" nullable="null" />
+    <colonne nom="nombre_commandes" type="number" nullable="null" />
+    <colonne nom="client_premium" type="bool" nullable="null" />
+    <colonne nom="id_unique" type="number" nullable="not null" />
+    <colonne nom="version" type="string" nullable="null" />
+    <colonne nom="statut" type="string" nullable="not null" />
+  </colonnes>
+</modele>

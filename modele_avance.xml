@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modele>
+  <line>2</line>
+  <colonnes>
+    <colonne nom="nom" type="string" nullable="not null" maxlength="20" colonneExcel="Nom" />
+    <colonne nom="prenom" type="string" nullable="not null" colonneExcel="Prénom" />
+    <colonne nom="adresse" type="string" nullable="not null" colonneExcel="Adresse" />
+    <colonne nom="age" type="number" nullable="not null" colonneExcel="Âge" />
+    <colonne
+      nom="date_de_naissance"
+      type="date"
+      nullable="not null"
+      colonneExcel="Date de naissance"
+    />
+    <colonne nom="poste" type="string" nullable="null" colonneExcel="Poste" />
+    <colonne nom="salaire" type="double" nullable="null" colonneExcel="Salaire" />
+    <colonne nom="date_embauche" type="date" nullable="null" colonneExcel="Date d'embauche" />
+    <colonne nom="actif" type="bool" nullable="not null" colonneExcel="Actif" />
+    <colonne nom="telephone" type="string" nullable="null" colonneExcel="Téléphone" />
+    <colonne nom="email" type="string" nullable="null" colonneExcel="Email" />
+    <colonne nom="site_web" type="string" nullable="null" colonneExcel="Site web" />
+    <colonne nom="montant_credit" type="decimal" nullable="null" colonneExcel="Montant crédit" />
+    <colonne nom="taux_interet" type="double" nullable="null" colonneExcel="Taux d'intérêt" />
+    <colonne nom="date_echeance" type="date" nullable="null" colonneExcel="Date échéance" />
+    <colonne nom="code_postal" type="string" nullable="null" colonneExcel="Code postal" />
+    <colonne nom="ville" type="string" nullable="null" colonneExcel="Ville" />
+    <colonne nom="pays" type="string" nullable="null" colonneExcel="Pays" />
+    <colonne
+      nom="derniere_modification"
+      type="date"
+      nullable="null"
+      colonneExcel="Dernière modification"
+    />
+    <colonne
+      nom="nombre_commandes"
+      type="number"
+      nullable="null"
+      colonneExcel="Nombre de commandes"
+    />
+    <colonne nom="client_premium" type="bool" nullable="null" colonneExcel="Client premium" />
+    <colonne nom="id_unique" type="number" nullable="not null" colonneExcel="ID Unique" />
+    <colonne nom="version" type="string" nullable="null" colonneExcel="Version" />
+    <colonne nom="statut" type="string" nullable="not null" colonneExcel="Statut" />
+  </colonnes>
+  <scriptaverifier>
+      SELECT CASE WHEN COUNT(*) = 0 THEN true ELSE false END AS verification FROM atooerp_person_new;
+  </scriptaverifier>
+  <scriptaexecuter>
+  INSERT INTO atooerp_person_new
+      SELECT * FROM {temp_table};
+         UPDATE atooerp_person_new SET prenom = 'Paul' --
+      WHERE id &gt; 40;
+      -- Ajouter la colonne age_real et calculer l'âge réel à partir de la date de naissance
+      ALTER TABLE atooerp_person_new ADD COLUMN age_real INT NULL;
+      UPDATE atooerp_person_new SET age_real = TIMESTAMPDIFF(YEAR, date_de_naissance, CURDATE());
+  </scriptaexecuter>
+</modele>
